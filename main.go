@@ -22,18 +22,18 @@ func main() {
 
 	buf, err := os.ReadFile(*st)
 	if err != nil {
-		log.Panic(err.Error())
+		log.Fatalf("%v, you sure file exists?", err.Error())
 	}
 
 	stencils := make(stencil.Stencils)
 	err = toml.Unmarshal(buf, &stencils)
 	if err != nil {
-		log.Panic(err.Error())
+		log.Fatal(err.Error())
 	}
 
 	err = os.MkdirAll(filepath.Dir(*out), 0755)
 	if err != nil {
-		log.Panic(err.Error())
+		log.Fatal(err.Error())
 	}
 
 	if *tty {
@@ -41,7 +41,7 @@ func main() {
 	} else {
 		err = engine.Position(stencils, *base, *out)
 		if err != nil {
-			log.Panic(err.Error())
+			log.Fatal(err.Error())
 		}
 	}
 }
